@@ -19,7 +19,8 @@ import {
   FiServer,
   FiDatabase,
   FiSearch,
-  FiGlobe
+  FiGlobe,
+  FiCreditCard
 } from 'react-icons/fi'
 
 const fadeUp = (delay = 0) => ({
