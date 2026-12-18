@@ -15,8 +15,8 @@ const routeMetadata = {
     description: 'Explora proyectos destacados, plataformas web de alta conversión, CMS a la medida y aplicaciones desarrolladas por Gadiel Palma.',
   },
   '/costos': {
-    title: 'Tabulador de Costos & Cotizador | Gadiel Palma',
-    description: 'Calcula el presupuesto estimado para tu proyecto de desarrollo web, landing pages, plataformas full-stack o sistemas a la medida con Gadiel Palma.',
+    title: 'Servicios & Cotizador | Gadiel Palma',
+    description: 'Explora el catálogo de servicios de desarrollo web, landing pages, plataformas full-stack o sistemas a la medida y solicita tu cotización personalizada con Gadiel Palma.',
   },
   '/contacto': {
     title: 'Contacto | Gadiel Palma — Desarrollador Full Stack',

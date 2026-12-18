@@ -31,6 +31,8 @@ const fadeUp = (delay = 0) => ({
 })
 
 const USD_RATE = 19.5
+// Cambia a true cuando quieras volver a mostrar los costos y montos públicamente
+const SHOW_PRICES = false
 
 // ─── TABULADOR OFICIAL 2026 ───────────────────────────────────────────────────
 const officialServices = [
@@ -313,21 +315,34 @@ export default function Costos() {
       : ''
 
     const addonText = addonObjects.length > 0 && !customService
-      ? `\n✨ *Módulos Seleccionados:*\n${addonObjects.map(a => `• ${a.label} (${a.price === 0 ? 'Gratis / Incluido' : formatPrice(a.price)})`).join('\n')}`
+      ? `\n✨ *Módulos Seleccionados:*\n${addonObjects
+          .map(a =>
+            SHOW_PRICES
+              ? `• ${a.label} (${a.price === 0 ? 'Gratis / Incluido' : formatPrice(a.price)})`
+              : `• ${a.label}${a.price === 0 ? ' (Incluido)' : ''}`
+          )
+          .join('\n')}`
       : ''
 
     const extraSectionText = selectedServiceObj.id === 'complex_corp' && !customService
       ? `\n📄 *Secciones adicionales:* +${extraSectionsCount} secciones`
       : ''
 
+    const facturacionText = selectedServiceObj.id === 'ecommerce_adv' && includeFacturacion && !customService
+      ? '\n🧾 *Facturación SAT:* Integración de timbres fiscales CFDI 4.0'
+      : ''
+
     const text = encodeURIComponent(
       [
-        '🚀 *Hola Gadiel, me interesa cotizar un proyecto desde tu Tabulador 2026:*',
+        SHOW_PRICES
+          ? '🚀 *Hola Gadiel, me interesa cotizar un proyecto desde tu Tabulador 2026:*'
+          : '🚀 *Hola Gadiel, me interesa solicitar una cotización para el siguiente proyecto:*',
         '',
         `📌 *Servicio Seleccionado:* ${serviceToQuote.name}`,
-        `💰 *Inversión Estimada:* ${totalFormatted}`,
+        SHOW_PRICES ? `💰 *Inversión Estimada:* ${totalFormatted}` : '',
         paymentGatewayNotice,
         extraSectionText,
+        facturacionText,
         addonText,
         '',
         '¿Podemos agendar una llamada o revisar disponibilidad técnica para este proyecto?',
@@ -350,13 +365,16 @@ export default function Costos() {
 
         <motion.div className="costs-hero__description" {...fadeUp(0.2)}>
           <p className="display-sub" style={{ textAlign: 'left', maxWidth: '720px' }}>
-            Estructura comercial formal con costos base, alcances y ejemplos prácticos para todo tipo de desarrollos digitales.
+            {SHOW_PRICES
+              ? 'Estructura comercial formal con costos base, alcances y ejemplos prácticos para todo tipo de desarrollos digitales.'
+              : 'Catálogo formal de soluciones con alcances operativos, módulos a la medida y ejemplos prácticos para todo tipo de desarrollos digitales.'}
           </p>
         </motion.div>
 
         </section>
 
         {/* Selector de Moneda */}
+        {SHOW_PRICES && (
         <motion.div className="costs-currency-bar" {...fadeUp(0.2)}>
           <div className="costs-hero__controls">
           <button
@@ -395,6 +413,7 @@ export default function Costos() {
           </button>
         </div>
       </motion.div>
+      )}
 
       {/* ── TABULADOR OFICIAL 2026 (TABLA / CARDS) ── */}
       <section style={{ marginBottom: '6rem' }}>
@@ -527,14 +546,16 @@ export default function Costos() {
                 </div>
 
                 {/* Precio Oficial */}
-                <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '0.8rem 1rem', marginBottom: '1rem' }}>
-                  <span style={{ fontSize: '0.74rem', color: 'var(--muted)', textTransform: 'uppercase', display: 'block', letterSpacing: '0.05em' }}>
-                    Inversión Base
-                  </span>
-                  <span style={{ fontSize: '1.45rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.02em', display: 'block', marginTop: '0.2rem' }}>
-                    {currency === 'USD' ? srv.priceDisplayUSD : srv.priceDisplay}
-                  </span>
-                </div>
+                {SHOW_PRICES && (
+                  <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', borderRadius: '10px', padding: '0.8rem 1rem', marginBottom: '1rem' }}>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--muted)', textTransform: 'uppercase', display: 'block', letterSpacing: '0.05em' }}>
+                      Inversión Base
+                    </span>
+                    <span style={{ fontSize: '1.45rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.02em', display: 'block', marginTop: '0.2rem' }}>
+                      {currency === 'USD' ? srv.priceDisplayUSD : srv.priceDisplay}
+                    </span>
+                  </div>
+                )}
 
                 {/* Alcance Operativo & Ejemplo */}
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.5rem' }}>
@@ -572,10 +593,12 @@ export default function Costos() {
       {/* ── CALCULADORA & COTIZADOR INTERACTIVO ── */}
       <section style={{ marginBottom: '6rem' }}>
         <motion.div {...fadeUp(0.1)} style={{ marginBottom: '2.5rem' }}>
-          <span className="section-eyebrow">Calculadora en Tiempo Real</span>
+          <span className="section-eyebrow">{SHOW_PRICES ? 'Calculadora en Tiempo Real' : 'Configurador Interactivo'}</span>
           <h2 className="section-heading" style={{ fontSize: '2.2rem', margin: 0 }}>Cotizador de Proyectos a la Medida</h2>
           <p style={{ color: 'var(--muted)', marginTop: '0.5rem', fontSize: '0.96rem' }}>
-            Selecciona el tipo de proyecto del tabulador y activa/desactiva los módulos que requieres para obtener un presupuesto en tiempo real.
+            {SHOW_PRICES
+              ? 'Selecciona el tipo de proyecto del tabulador y activa/desactiva los módulos que requieres para obtener un presupuesto en tiempo real.'
+              : 'Selecciona el tipo de proyecto y activa los módulos que necesitas para enviarme tu requerimiento y recibir una cotización personalizada.'}
           </p>
         </motion.div>
 
@@ -607,7 +630,9 @@ export default function Costos() {
               >
                 {officialServices.map(s => (
                   <option key={s.id} value={s.id} style={{ background: '#0a1428', color: '#fff' }}>
-                    {s.name} — ({currency === 'USD' ? s.priceDisplayUSD : s.priceDisplay})
+                    {SHOW_PRICES
+                      ? `${s.name} — (${currency === 'USD' ? s.priceDisplayUSD : s.priceDisplay})`
+                      : s.name}
                   </option>
                 ))}
               </select>
@@ -617,7 +642,7 @@ export default function Costos() {
             {selectedServiceObj.id === 'complex_corp' && (
               <div style={{ background: 'rgba(0, 229, 255, 0.08)', border: '1px solid var(--accent)', borderRadius: '12px', padding: '1.2rem' }}>
                 <label style={{ fontSize: '0.88rem', fontWeight: 700, color: '#fff', display: 'block', marginBottom: '0.5rem' }}>
-                  Secciones Adicionales (+ $500 MXN / $25 USD c/u):
+                  {SHOW_PRICES ? 'Secciones Adicionales (+ $500 MXN / $25 USD c/u):' : 'Secciones Adicionales:'}
                 </label>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   <input
@@ -664,9 +689,11 @@ export default function Costos() {
                     <span style={{ fontSize: '0.78rem', color: 'var(--muted)' }}>Integración con PAC y facturación CFDI 4.0</span>
                   </div>
                 </div>
-                <span style={{ fontWeight: 700, color: 'var(--accent)' }}>
-                  +{formatPrice(1500)}
-                </span>
+                {SHOW_PRICES && (
+                  <span style={{ fontWeight: 700, color: 'var(--accent)' }}>
+                    +{formatPrice(1500)}
+                  </span>
+                )}
               </label>
             )}
 
@@ -736,13 +763,19 @@ export default function Costos() {
                             borderRadius: isFree ? '6px' : '0'
                           }}
                         >
-                          {isPaymentIncludedInCurrentProject
-                            ? 'GRATIS (INCLUIDA)'
+                          {SHOW_PRICES
+                            ? isPaymentIncludedInCurrentProject
+                              ? 'GRATIS (INCLUIDA)'
+                              : isFree
+                              ? 'GRATIS / INCLUIDO'
+                              : addon.isPerLanguage
+                              ? `+$500 / idioma extra`
+                              : `+${formatPrice(addon.basePrice)}`
                             : isFree
-                            ? 'GRATIS / INCLUIDO'
-                            : addon.isPerLanguage
-                            ? `+$500 / idioma extra`
-                            : `+${formatPrice(addon.basePrice)}`}
+                            ? 'INCLUIDO'
+                            : isChecked
+                            ? 'SELECCIONADO'
+                            : 'OPCIONAL'}
                         </span>
                       </label>
 
@@ -811,9 +844,11 @@ export default function Costos() {
                             >
                               +
                             </button>
-                            <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#fff', marginLeft: '0.3rem' }}>
-                              = +{formatPrice(extraLanguagesCount * 500)}
-                            </span>
+                            {SHOW_PRICES && (
+                              <span style={{ fontSize: '0.84rem', fontWeight: 700, color: '#fff', marginLeft: '0.3rem' }}>
+                                = +{formatPrice(extraLanguagesCount * 500)}
+                              </span>
+                            )}
                           </div>
                         </div>
                       )}
@@ -844,7 +879,7 @@ export default function Costos() {
           >
             <div>
               <span style={{ fontSize: '0.76rem', fontWeight: 800, color: 'var(--accent, #00E5FF)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                Resumen de Inversión
+                {SHOW_PRICES ? 'Resumen de Inversión' : 'Resumen de Configuración'}
               </span>
               <h3 style={{ fontSize: '1.35rem', color: '#fff', marginTop: '0.3rem', lineHeight: 1.25 }}>
                 {selectedServiceObj.name}
@@ -854,27 +889,41 @@ export default function Costos() {
             {/* Desglose */}
             <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)', padding: '1rem 0', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', color: 'var(--muted)' }}>
-                <span>Inversión Base:</span>
-                <span style={{ color: '#fff', fontWeight: 600 }}>{formatPrice(selectedServiceObj.baseMXN)}</span>
+                <span>{SHOW_PRICES ? 'Inversión Base:' : 'Categoría:'}</span>
+                <span style={{ color: '#fff', fontWeight: 600 }}>
+                  {SHOW_PRICES ? formatPrice(selectedServiceObj.baseMXN) : selectedServiceObj.categoryLabel}
+                </span>
               </div>
               {selectedServiceObj.id === 'complex_corp' && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', color: 'var(--muted)' }}>
-                  <span>{extraSectionsCount} secciones extra:</span>
-                  <span style={{ color: '#fff', fontWeight: 600 }}>+{formatPrice(extraSectionsCount * 500)}</span>
+                  <span>{SHOW_PRICES ? `${extraSectionsCount} secciones extra:` : 'Secciones adicionales:'}</span>
+                  <span style={{ color: '#fff', fontWeight: 600 }}>
+                    {SHOW_PRICES ? `+${formatPrice(extraSectionsCount * 500)}` : `+${extraSectionsCount} secciones`}
+                  </span>
                 </div>
               )}
               {selectedServiceObj.id === 'ecommerce_adv' && includeFacturacion && (
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', color: 'var(--muted)' }}>
                   <span>Timbres Fiscales SAT:</span>
-                  <span style={{ color: '#fff', fontWeight: 600 }}>+{formatPrice(1500)}</span>
+                  <span style={{ color: '#fff', fontWeight: 600 }}>
+                    {SHOW_PRICES ? `+${formatPrice(1500)}` : 'Incluido en solicitud'}
+                  </span>
                 </div>
               )}
               {addonObjects.length > 0 ? (
                 addonObjects.map(addon => (
-                  <div key={addon.id} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.86rem', color: 'var(--muted)' }}>
+                  <div key={addon.id} style={{ display: 'flex', justifyContent: 'space-between', gap: '0.75rem', fontSize: '0.86rem', color: 'var(--muted)' }}>
                     <span>{addon.label}:</span>
-                    <span style={{ color: addon.price === 0 ? '#34D399' : '#fff', fontWeight: 600 }}>
-                      {addon.price === 0 ? (addon.isIncludedInBase ? 'Gratis (Incluida)' : 'Gratis') : `+${formatPrice(addon.price)}`}
+                    <span style={{ color: addon.price === 0 ? '#34D399' : '#fff', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                      {SHOW_PRICES
+                        ? addon.price === 0
+                          ? addon.isIncludedInBase
+                            ? 'Gratis (Incluida)'
+                            : 'Gratis'
+                          : `+${formatPrice(addon.price)}`
+                        : addon.price === 0
+                        ? 'Incluido'
+                        : 'Seleccionado'}
                     </span>
                   </div>
                 ))
@@ -886,17 +935,31 @@ export default function Costos() {
             </div>
 
             {/* Total */}
-            <div>
-              <span style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                Inversión Total Estimada:
-              </span>
-              <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.02em', marginTop: '0.2rem' }}>
-                {formatPrice(calculatedTotalMXN)}
+            {SHOW_PRICES ? (
+              <div>
+                <span style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Inversión Total Estimada:
+                </span>
+                <div style={{ fontSize: '2.5rem', fontWeight: 900, color: '#fff', letterSpacing: '-0.02em', marginTop: '0.2rem' }}>
+                  {formatPrice(calculatedTotalMXN)}
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.4rem', margin: '0.4rem 0 0 0' }}>
+                  *Presupuesto base de referencia. Se formaliza mediante propuesta técnica personalizada.
+                </p>
               </div>
-              <p style={{ fontSize: '0.78rem', color: 'var(--muted)', marginTop: '0.4rem', margin: '0.4rem 0 0 0' }}>
-                *Presupuesto base de referencia. Se formaliza mediante propuesta técnica personalizada.
-              </p>
-            </div>
+            ) : (
+              <div>
+                <span style={{ fontSize: '0.8rem', color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                  Modalidad de Presupuesto:
+                </span>
+                <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#fff', letterSpacing: '-0.02em', marginTop: '0.25rem' }}>
+                  Cotización personalizada
+                </div>
+                <p style={{ fontSize: '0.78rem', color: 'var(--muted)', margin: '0.4rem 0 0 0', lineHeight: 1.45 }}>
+                  *Envía tu selección de módulos para evaluar el alcance técnico y recibir una propuesta formal a la medida.
+                </p>
+              </div>
+            )}
 
             <button
               type="button"

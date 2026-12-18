@@ -7,7 +7,7 @@
 - [Inicio](https://gadielpalma.dev/): Portafolio principal y presentación interactiva.
 - [Sobre Mí](https://gadielpalma.dev/sobre-mi): Trayectoria profesional (SELOASA, Grupo LET, Emerson), certificaciones y stack tecnológico.
 - [Proyectos](https://gadielpalma.dev/proyectos): Catálogo de plataformas web, sistemas de gestión y aplicaciones a la medida.
-- [Costos & Cotizador](https://gadielpalma.dev/costos): Tabulador de inversión y calculadora interactiva de presupuestos para proyectos.
+- [Servicios & Cotizador](https://gadielpalma.dev/costos): Catálogo de soluciones digitales y configurador interactivo para cotizar proyectos a la medida.
 - [Contacto](https://gadielpalma.dev/contacto): Formulario y vías de contacto profesional.
 
 ## Stack Tecnológico

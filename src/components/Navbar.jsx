@@ -7,7 +7,7 @@ import {
   FiHome,
   FiUser,
   FiFolder,
-  FiDollarSign,
+  FiLayers,
   FiMail,
   FiGithub,
   FiLinkedin,
@@ -19,7 +19,7 @@ const navItems = [
   { to: '/', label: 'Inicio', end: true, icon: <FiHome /> },
   { to: '/sobre-mi', label: 'Sobre mí', icon: <FiUser /> },
   { to: '/proyectos', label: 'Proyectos', icon: <FiFolder /> },
-  { to: '/costos', label: 'Costos', icon: <FiDollarSign /> },
+  { to: '/costos', label: 'Servicios', icon: <FiLayers /> },
   { to: '/contacto', label: 'Contáctame', icon: <FiMail /> },
 ]
 
